@@ -157,6 +157,14 @@ listenerList.click = function (targetList,camera) {
 	    list = getObjList(targetList);
 	    var intersects = Mouse.intersectObjects(list);
 	    
+	    if (intersects.length > 0) {
+		    var point = intersects[0].point.clone().project(camera);
+		    var x = (point.x * 0.5 + 0.5) * window.innerWidth;
+		    var y = -(point.y * 0.5 - 0.5) * window.innerHeight;
+		    var element = document.elementFromPoint(x, y);
+		    if (!element || element.tagName !== 'CANVAS') return;
+	    }
+
 	    if (intersects.length > 0) { // mouse down trigger
 	    	if (Click) return;
 	    	Click = true;
